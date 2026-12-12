@@ -115,7 +115,7 @@ export default function Airlines() {
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
                   labelStyle={{ color: "#e5ecff" }}
-                  formatter={(v: number) => [`${v}%`, "On-time arrivals"]}
+                  formatter={(v) => typeof v === "number" ? [`${v}%`, "On-time arrivals"] : null}
                 />
                 <Line
                   type="monotone"
@@ -138,7 +138,7 @@ export default function Airlines() {
                 <YAxis stroke="#9fb0d6" fontSize={12} tickFormatter={(v: number) => `${(v / 1e6).toFixed(0)}M`} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  formatter={(v: number) => [`${(v / 1e6).toFixed(2)}M`, "Flights"]}
+                  formatter={(v) => typeof v === "number" ? [`${(v / 1e6).toFixed(2)}M`, "Flights"] : null}
                 />
                 <Bar dataKey="operations" fill="#c4b5fd" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -202,11 +202,11 @@ export default function Airlines() {
                 <YAxis domain={[50, 100]} stroke="#9fb0d6" fontSize={12} tickFormatter={(v: number) => `${v}%`} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  labelFormatter={(label: string) => {
+                  labelFormatter={(label) => {
                     const item = monthlyByDate.find((d) => d.date === label);
                     return item ? item.label : label;
                   }}
-                  formatter={(v: number) => [`${v}%`, "On-time arrivals"]}
+                  formatter={(v) => typeof v === "number" ? [`${v}%`, "On-time arrivals"] : null}
                 />
                 <Line type="monotone" dataKey="pct_on_time_arrivals" stroke="#7dd3fc" strokeWidth={1.5} dot={false} />
               </LineChart>

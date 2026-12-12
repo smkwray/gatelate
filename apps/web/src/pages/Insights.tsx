@@ -206,7 +206,8 @@ export default function Insights() {
                 <YAxis domain={[55, 95]} stroke="#9fb0d6" fontSize={12} tickFormatter={(v: number) => `${v}%`} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  formatter={(v: number, name: string) => {
+                  formatter={(v, name) => {
+                    if (typeof v !== "number") return null;
                     const c = seasonal.find((d) => d.carrier === name);
                     return [`${v.toFixed(1)}%`, c ? `${name} (${c.carrier_name})` : name];
                   }}
@@ -242,8 +243,8 @@ export default function Insights() {
                 <YAxis type="category" dataKey="carrier" stroke="#9fb0d6" fontSize={11} width={36} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  formatter={(v: number, name: string) => [`${v.toFixed(1)}%`, name]}
-                  labelFormatter={(carrier: string) => {
+                  formatter={(v) => typeof v === "number" ? `${v.toFixed(1)}%` : null}
+                  labelFormatter={(carrier) => {
                     const match = sortedCauses.find((d) => d.carrier === carrier);
                     return match ? `${carrier} (${match.carrier_name})` : carrier;
                   }}
@@ -324,12 +325,12 @@ export default function Insights() {
                 <ZAxis range={[80, 300]} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  formatter={(v: number, name: string) => {
-                    if (name === "Flights") return [v.toLocaleString(), name];
-                    return [`${v.toFixed(1)}%`, name];
+                  formatter={(v, name) => {
+                    if (typeof v !== "number") return null;
+                    return name === "Flights" ? v.toLocaleString() : `${v.toFixed(1)}%`;
                   }}
-                  labelFormatter={(_: unknown, payload: Array<{ payload?: CarrierSizeReliability }>) => {
-                    const d = payload?.[0]?.payload;
+                  labelFormatter={(_, payload) => {
+                    const d: CarrierSizeReliability | undefined = payload[0]?.payload;
                     return d ? `${d.carrier} (${d.carrier_name})` : "";
                   }}
                 />
@@ -442,8 +443,8 @@ export default function Insights() {
                         <YAxis type="category" dataKey="carrier" stroke="#9fb0d6" fontSize={11} width={36} />
                         <Tooltip
                           contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                          formatter={(v: number) => [`${v.toFixed(1)}%`, "On-time"]}
-                          labelFormatter={(carrier: string) => {
+                          formatter={(v) => typeof v === "number" ? [`${v.toFixed(1)}%`, "On-time"] : null}
+                          labelFormatter={(carrier) => {
                             const match = matrixForAirport.find((d) => d.carrier === carrier);
                             return match ? `${carrier} (${match.carrier_name})` : carrier;
                           }}
@@ -503,8 +504,8 @@ export default function Insights() {
                         <YAxis type="category" dataKey="airport" stroke="#9fb0d6" fontSize={11} width={42} />
                         <Tooltip
                           contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                          formatter={(v: number) => [`${v.toFixed(1)}%`, "On-time"]}
-                          labelFormatter={(airport: string) => {
+                          formatter={(v) => typeof v === "number" ? [`${v.toFixed(1)}%`, "On-time"] : null}
+                          labelFormatter={(airport) => {
                             const match = matrixForCarrier.find((d) => d.airport === airport);
                             return match ? `${airport} \u2014 ${match.airport_name}` : airport;
                           }}

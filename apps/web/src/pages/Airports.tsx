@@ -176,8 +176,8 @@ export default function Airports() {
                     <YAxis type="category" dataKey="airport_code" stroke="#9fb0d6" fontSize={11} width={50} />
                     <Tooltip
                       contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                      formatter={(v: number) => [`${v.toFixed(1)}%`, "On-time"]}
-                      labelFormatter={(code: string) => {
+                      formatter={(v) => typeof v === "number" ? [`${v.toFixed(1)}%`, "On-time"] : null}
+                      labelFormatter={(code) => {
                         const match = filteredSnapshot.find((d) => d.airport_code === code);
                         return match ? `${match.airport_name} (${code})` : code;
                       }}
@@ -219,7 +219,7 @@ export default function Airports() {
                 <YAxis domain={[60, 90]} stroke="#9fb0d6" fontSize={12} tickFormatter={(v: number) => `${v}%`} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  formatter={(v: number) => [`${v.toFixed(1)}%`]}
+                  formatter={(v) => typeof v === "number" ? `${v.toFixed(1)}%` : null}
                 />
                 {activeCodes.map((code, i) => (
                   <Line

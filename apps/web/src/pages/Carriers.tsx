@@ -134,11 +134,12 @@ export default function Carriers() {
                 <YAxis domain={[50, 100]} stroke="#9fb0d6" fontSize={12} tickFormatter={(v: number) => `${v}%`} />
                 <Tooltip
                   contentStyle={{ background: "#141d3a", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 12 }}
-                  labelFormatter={(label: string) => {
+                  labelFormatter={(label) => {
                     const item = chartData.find((d) => d.date === label);
                     return item ? String(item.label) : label;
                   }}
-                  formatter={(v: number, name: string) => {
+                  formatter={(v, name) => {
+                    if (typeof v !== "number") return null;
                     const carrier = data.find((d) => d.carrier === name);
                     const displayName = carrier ? `${name} (${carrier.carrier_name})` : name;
                     return [`${v.toFixed(1)}%`, displayName];
